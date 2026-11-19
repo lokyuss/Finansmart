@@ -1,0 +1,18 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: finansmart
+      POSTGRES_USER: finansmart
+      POSTGRES_PASSWORD: finansmart_local
+    ports:
+      - "127.0.0.1:5434:5432"
+    volumes:
+      - financas:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U finansmart -d finansmart"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+volumes:
+  financas: {}
